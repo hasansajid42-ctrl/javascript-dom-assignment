@@ -1,0 +1,35 @@
+let seconds = 0;
+let timer = null;
+
+const time = document.getElementById("time");
+const startBtn = document.getElementById("start");
+const stopBtn = document.getElementById("stop");
+const resetBtn = document.getElementById("reset");
+
+function updateTime() {
+    time.textContent = `${seconds} Seconds`;
+}
+
+startBtn.addEventListener("click", () => {
+    if (timer === null) {
+        timer = setInterval(() => {
+            seconds++;
+            updateTime();
+        }, 1000);
+    }
+});
+
+stopBtn.addEventListener("click", () => {
+    clearInterval(timer);
+    timer = null;
+});
+
+resetBtn.addEventListener("click", () => {
+    clearInterval(timer);
+    timer = null;
+    seconds = 0;
+    updateTime();
+});
+
+// Initial display
+updateTime();
